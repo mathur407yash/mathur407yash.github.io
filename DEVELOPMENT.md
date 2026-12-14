@@ -10,3 +10,5 @@
 - No paid services are used. GitHub Pages bandwidth, site size and Actions usage remain subject to GitHub’s free-tier limits.
 
 Hosted contact support is already implemented. To activate it, create and verify a free Formspree form, then set the public form ID as the repository Actions variable `VITE_FORMSPREE_ID` and redeploy. For local testing use the same variable in an untracked .env.local file. Leave it unset for email drafts.
+
+Optional Cloudflare Web Analytics uses the public site token only. Configure the Actions variable `VITE_CF_ANALYTICS_TOKEN` and redeploy to opt in. When unset, or when the visitor enables Do Not Track, the site does not load the analytics script.

@@ -43,25 +43,63 @@ export function Projects() {
             <p>{p.problem}</p>
             <h4>Implementation</h4>
             <p>{p.solution}</p>
-            <svg
-              className="diagram"
-              viewBox="0 0 400 88"
-              role="img"
-              aria-label={p.nodes.join(", ")}
-            >
-              {p.nodes.map((n, i) => (
-                <g key={n}>
-                  <path
-                    d={"M" + (45 + i * 100) + " 42h100"}
-                    stroke="currentColor"
-                  />
-                  <rect x={3 + i * 100} y="21" width="88" height="40" rx="3" />
-                  <text x={47 + i * 100} y="45" textAnchor="middle">
-                    {n}
-                  </text>
-                </g>
-              ))}
-            </svg>
+            {p.category === "Microservices" ? (
+              <svg
+                className="diagram"
+                viewBox="0 0 400 138"
+                role="img"
+                aria-label="The gateway routes to user, hotel and rating services. Each service owns its own MySQL store."
+              >
+                <path
+                  d="M82 68H106V22H130 M106 68H130 M106 68V114H130"
+                  fill="none"
+                  stroke="currentColor"
+                />
+                <rect x="2" y="50" width="80" height="36" rx="3" />
+                <text x="42" y="72" textAnchor="middle">
+                  API gateway
+                </text>
+                {p.nodes.slice(1).map((node, index) => (
+                  <g key={node} transform={"translate(0 " + index * 46 + ")"}>
+                    <rect x="130" y="4" width="106" height="36" rx="3" />
+                    <text x="183" y="25" textAnchor="middle">
+                      {node}
+                    </text>
+                    <path d="M236 22H266" stroke="currentColor" />
+                    <rect x="266" y="4" width="128" height="36" rx="3" />
+                    <text x="330" y="25" textAnchor="middle">
+                      {node.split(" ")[0]} MySQL
+                    </text>
+                  </g>
+                ))}
+              </svg>
+            ) : (
+              <svg
+                className="diagram"
+                viewBox="0 0 400 88"
+                role="img"
+                aria-label={p.nodes.join(", ")}
+              >
+                {p.nodes.map((n, i) => (
+                  <g key={n}>
+                    <path
+                      d={"M" + (45 + i * 100) + " 42h100"}
+                      stroke="currentColor"
+                    />
+                    <rect
+                      x={3 + i * 100}
+                      y="21"
+                      width="88"
+                      height="40"
+                      rx="3"
+                    />
+                    <text x={47 + i * 100} y="45" textAnchor="middle">
+                      {n}
+                    </text>
+                  </g>
+                ))}
+              </svg>
+            )}
             <p>{p.stack}</p>
             <a href={github + "/" + p.repo}>Explore source ↗</a>
           </details>

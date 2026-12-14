@@ -1,23 +1,38 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-test("public assets, navigation targets and motion-enabled desktop", async ({page}) => {
-  await page.emulateMedia({reducedMotion:"no-preference"});
-  await page.setViewportSize({width:1366,height:768});
-  const errors:string[]=[];
-  page.on("pageerror",e=>errors.push(e.message));
+test("public assets, navigation targets and motion-enabled desktop", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1366, height: 768 });
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await expect(page.locator(".atlas canvas")).toBeAttached();
-  const missing=await page.locator('a[href^="#"]').evaluateAll(links=>links.map(a=>a.getAttribute("href")!.slice(1)).filter(id=>!document.getElementById(id)));
+  const missing = await page
+    .locator('a[href^="#"]')
+    .evaluateAll((links) =>
+      links
+        .map((a) => a.getAttribute("href")!.slice(1))
+        .filter((id) => !document.getElementById(id)),
+    );
   expect(missing).toEqual([]);
-  for (const path of ["/robots.txt","/sitemap.xml","/social.png","/ym.svg"]) {
-    expect((await page.request.get(path)).ok(),path).toBe(true);
+  for (const path of [
+    "/robots.txt",
+    "/sitemap.xml",
+    "/social.png",
+    "/ym.svg",
+  ]) {
+    expect((await page.request.get(path)).ok(), path).toBe(true);
   }
   await page.locator("#contact details summary").click();
   await expect(page.locator("object[type='application/pdf']")).toBeVisible();
-  const download=page.waitForEvent("download");
+  const download = page.waitForEvent("download");
   await page.locator("#download").click();
-  expect((await download).suggestedFilename()).toBe("Yash_Mathur_Software_Engineer_Resume.pdf");
+  expect((await download).suggestedFilename()).toBe(
+    "Yash_Mathur_Software_Engineer_Resume.pdf",
+  );
   expect(errors).toEqual([]);
 });
 for (const [width, height] of [

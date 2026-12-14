@@ -22,6 +22,24 @@ import Atlas from "./Atlas";
 import Lab from "./Lab";
 import { Background, Projects, Credentials, Contact } from "./Sections";
 import "./style.css";
+const analyticsToken = import.meta.env.VITE_CF_ANALYTICS_TOKEN;
+if (
+  analyticsToken &&
+  /^[a-f0-9]{32}$/i.test(analyticsToken) &&
+  navigator.doNotTrack !== "1"
+) {
+  window.addEventListener(
+    "load",
+    () => {
+      const beacon = document.createElement("script");
+      beacon.defer = true;
+      beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      beacon.dataset.cfBeacon = JSON.stringify({ token: analyticsToken });
+      document.head.append(beacon);
+    },
+    { once: true },
+  );
+}
 const Assistant = lazy(() => import("./Assistant"));
 function App() {
   const [light, theme] = useState(() =>
